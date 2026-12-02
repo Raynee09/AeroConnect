@@ -229,7 +229,7 @@ public class PaymentServlet extends HttpServlet {
 
             // 4e. Mark seat upgrades on booking
             BigDecimal upgrades = seatUpgrades != null ? seatUpgrades : BigDecimal.ZERO;
-            bookingDAO.updateSeatsConfirmed(bookingId, upgrades);
+            bookingDAO.updateSeatsConfirmed(conn, bookingId, upgrades);
 
             // 4f. Insert passenger_details rows
             for (PassengerInfo p : passengers) {

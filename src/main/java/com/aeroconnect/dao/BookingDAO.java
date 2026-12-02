@@ -229,16 +229,12 @@ public class BookingDAO {
     /**
      * Marks seats as confirmed and records total upgrade fees.
      */
-    public boolean updateSeatsConfirmed(long bookingId, java.math.BigDecimal totalSeatUpgrades) {
-        try (Connection conn = DatabaseUtil.getConnection();
-             PreparedStatement ps = conn.prepareStatement(SQL_UPDATE_BOOKING_SEATS_CONFIRMED)) {
+    public boolean updateSeatsConfirmed(Connection conn, long bookingId, java.math.BigDecimal totalSeatUpgrades) throws SQLException {
+        try (PreparedStatement ps = conn.prepareStatement(SQL_UPDATE_BOOKING_SEATS_CONFIRMED)) {
             ps.setBigDecimal(1, totalSeatUpgrades);
             ps.setLong(2, bookingId);
             return ps.executeUpdate() > 0;
-        } catch (SQLException e) {
-            log.error("updateSeatsConfirmed(bookingId={}) failed", bookingId, e);
         }
-        return false;
     }
 
     // ---- mapping ----
