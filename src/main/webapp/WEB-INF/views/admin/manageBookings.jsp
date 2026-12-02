@@ -58,6 +58,7 @@
                                                class="btn btn-sm btn-outline">View</a>
                                             <form action="${pageContext.request.contextPath}/admin/bookings"
                                                   method="POST" style="display:inline;">
+                                                <input type="hidden" name="_csrf" value="${sessionScope._csrfToken}">
                                                 <input type="hidden" name="action" value="updateStatus">
                                                 <input type="hidden" name="bookingId" value="${booking.id}">
                                                 <select name="status" class="form-control"

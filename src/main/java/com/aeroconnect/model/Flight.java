@@ -50,7 +50,16 @@ public class Flight {
     public String getDepartureTime24()    { return DateFormatUtil.formatTime(departureTime); }
     /** Returns arrival time only as "HH:mm". */
     public String getArrivalTime24()      { return DateFormatUtil.formatTime(arrivalTime); }
-
+    /** Returns departure in ISO local format for datetime-local inputs: "yyyy-MM-ddTHH:mm". */
+    public String getDepartureTimeForForm() {
+        if (departureTime == null) return "";
+        return departureTime.toString().substring(0, 16); // "yyyy-MM-ddTHH:mm"
+    }
+    /** Returns arrival in ISO local format for datetime-local inputs: "yyyy-MM-ddTHH:mm". */
+    public String getArrivalTimeForForm() {
+        if (arrivalTime == null) return "";
+        return arrivalTime.toString().substring(0, 16);
+    }
     public boolean hasAvailableSeats(String seatClass) {
         return switch (seatClass.toUpperCase()) {
             case "ECONOMY"  -> availableEconomy  > 0;

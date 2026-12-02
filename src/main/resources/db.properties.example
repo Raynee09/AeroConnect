@@ -1,0 +1,26 @@
+# AeroConnect Database Configuration Template
+# Copy this file to db.properties and update with your credentials
+
+# Database Connection URL
+# Format: jdbc:mysql://hostname:port/database_name?parameters
+db.url=jdbc:mysql://localhost:3306/aeroconnect?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+
+# Database Username
+db.username=root
+
+# Database Password (replace with your actual MySQL password)
+db.password=YOUR_MYSQL_PASSWORD_HERE
+
+# =============================================================================
+# PRODUCTION DEPLOYMENT
+# =============================================================================
+# For production environments, use environment variables instead of this file:
+#
+#   export AEROCONNECT_DB_URL=jdbc:mysql://production-host:3306/aeroconnect?useSSL=true
+#   export AEROCONNECT_DB_USER=aeroconnect_user
+#   export AEROCONNECT_DB_PASSWORD=secure_production_password
+#
+# Environment variables take precedence over this file if both are present.
+#
+# IMPORTANT: Never commit db.properties with real credentials to version control!
+# The .gitignore file should exclude db.properties (this .example file is tracked).

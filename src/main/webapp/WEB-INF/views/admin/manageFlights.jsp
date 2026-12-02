@@ -20,6 +20,13 @@
             </a>
         </div>
 
+        <c:if test="${param.created == 'true'}">
+            <div class="alert alert-success" style="margin-bottom:1rem;">Flight created successfully.</div>
+        </c:if>
+        <c:if test="${param.updated == 'true'}">
+            <div class="alert alert-success" style="margin-bottom:1rem;">Flight updated successfully.</div>
+        </c:if>
+
         <c:choose>
             <c:when test="${empty flights}">
                 <p class="text-muted">No flights in the system yet.</p>
@@ -67,6 +74,7 @@
                                                   style="display:inline;">
                                                 <input type="hidden" name="action" value="updateStatus">
                                                 <input type="hidden" name="flightId" value="${flight.id}">
+                                                <input type="hidden" name="_csrf" value="${sessionScope._csrfToken}">
                                                 <select name="status" class="form-control"
                                                         style="width:auto; padding:0.25rem 0.5rem; font-size:0.75rem;"
                                                         onchange="this.form.submit()"

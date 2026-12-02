@@ -32,6 +32,7 @@
                 <form action="${pageContext.request.contextPath}/passenger/profile" method="POST"
                       aria-label="Profile update form">
                     <input type="hidden" name="action" value="updateProfile">
+                    <input type="hidden" name="_csrf" value="${sessionScope._csrfToken}">
 
                     <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
                         <div class="form-group">
@@ -92,6 +93,7 @@
                 <form action="${pageContext.request.contextPath}/passenger/profile" method="POST"
                       aria-label="Change password form">
                     <input type="hidden" name="action" value="changePassword">
+                    <input type="hidden" name="_csrf" value="${sessionScope._csrfToken}">
 
                     <div class="form-group">
                         <label class="form-label" for="currentPassword">Current Password</label>

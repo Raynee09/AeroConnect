@@ -56,6 +56,7 @@
                                         <c:if test="${passenger.active}">
                                             <form action="${pageContext.request.contextPath}/admin/passengers"
                                                   method="POST" style="display:inline;">
+                                                <input type="hidden" name="_csrf" value="${sessionScope._csrfToken}">
                                                 <input type="hidden" name="action" value="deactivate">
                                                 <input type="hidden" name="userId" value="${passenger.id}">
                                                 <button type="submit" class="btn btn-sm btn-danger"

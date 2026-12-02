@@ -50,6 +50,21 @@ public class BookingDAO {
         "UPDATE bookings SET status=?, updated_at=CURRENT_TIMESTAMP WHERE id=?";
 
     private static final String SQL_COUNT = "SELECT COUNT(*) FROM bookings";
+    // Seat-related queries
+    private static final String SQL_ADD_SEAT_TO_BOOKING =
+        "INSERT INTO booking_seats (booking_id, seat_id, passenger_name) VALUES (?, ?, ?)";
+
+    private static final String SQL_GET_BOOKING_SEATS =
+        "SELECT s.* FROM seats s " +
+        "JOIN booking_seats bs ON s.id = bs.seat_id " +
+        "WHERE bs.booking_id = ? ORDER BY s.seat_number ASC";
+
+    private static final String SQL_REMOVE_SEAT_FROM_BOOKING =
+        "DELETE FROM booking_seats WHERE booking_id = ? AND seat_id = ?";
+
+    private static final String SQL_UPDATE_BOOKING_SEATS_CONFIRMED =
+        "UPDATE bookings SET seats_confirmed_at = CURRENT_TIMESTAMP, " +
+        "total_seat_upgrades = ? WHERE id = ?";
 
     // ---- public methods ----
 
@@ -137,6 +152,15 @@ public class BookingDAO {
         return false;
     }
 
+    /** Transactional overload — uses caller-managed connection. */
+    public boolean updateStatus(Connection conn, long bookingId, Booking.Status status)
+            throws java.sql.SQLException {
+        try (PreparedStatement ps = conn.prepareStatement(SQL_UPDATE_STATUS)) {
+            ps.setString(1, status.name());
+            ps.setLong(2, bookingId);
+            return ps.executeUpdate() > 0;
+        }
+    }
     public int count() {
         try (Connection conn = DatabaseUtil.getConnection();
              PreparedStatement ps = conn.prepareStatement(SQL_COUNT);
@@ -146,6 +170,75 @@ public class BookingDAO {
             log.error("count() failed", e);
         }
         return 0;
+    }
+
+    /**
+     * Adds a seat to a booking within a transaction.
+     * Call this within a transaction context managed by the caller.
+     */
+    public boolean addSeatToBooking(Connection conn, long bookingId, long seatId, String passengerName) throws SQLException {
+        try (PreparedStatement ps = conn.prepareStatement(SQL_ADD_SEAT_TO_BOOKING)) {
+            ps.setLong(1, bookingId);
+            ps.setLong(2, seatId);
+            ps.setString(3, passengerName);
+            return ps.executeUpdate() > 0;
+        }
+    }
+
+    /**
+     * Retrieves all seats assigned to a booking.
+     */
+    public List<com.aeroconnect.model.Seat> getBookingSeats(long bookingId) {
+        List<com.aeroconnect.model.Seat> seats = new ArrayList<>();
+        try (Connection conn = DatabaseUtil.getConnection();
+             PreparedStatement ps = conn.prepareStatement(SQL_GET_BOOKING_SEATS)) {
+            ps.setLong(1, bookingId);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    com.aeroconnect.model.Seat seat = new com.aeroconnect.model.Seat();
+                    seat.setId(rs.getLong("id"));
+                    seat.setAircraftId(rs.getLong("aircraft_id"));
+                    seat.setSeatNumber(rs.getString("seat_number"));
+                    seat.setSeatClass(com.aeroconnect.model.Seat.SeatClass.valueOf(rs.getString("seat_class")));
+                    seat.setWindow(rs.getBoolean("is_window"));
+                    seat.setAisle(rs.getBoolean("is_aisle"));
+                    seats.add(seat);
+                }
+            }
+        } catch (SQLException e) {
+            log.error("getBookingSeats({}) failed", bookingId, e);
+        }
+        return seats;
+    }
+
+    /**
+     * Removes a seat from a booking.
+     */
+    public boolean removeSeatFromBooking(long bookingId, long seatId) {
+        try (Connection conn = DatabaseUtil.getConnection();
+             PreparedStatement ps = conn.prepareStatement(SQL_REMOVE_SEAT_FROM_BOOKING)) {
+            ps.setLong(1, bookingId);
+            ps.setLong(2, seatId);
+            return ps.executeUpdate() > 0;
+        } catch (SQLException e) {
+            log.error("removeSeatFromBooking(bookingId={}, seatId={}) failed", bookingId, seatId, e);
+        }
+        return false;
+    }
+
+    /**
+     * Marks seats as confirmed and records total upgrade fees.
+     */
+    public boolean updateSeatsConfirmed(long bookingId, java.math.BigDecimal totalSeatUpgrades) {
+        try (Connection conn = DatabaseUtil.getConnection();
+             PreparedStatement ps = conn.prepareStatement(SQL_UPDATE_BOOKING_SEATS_CONFIRMED)) {
+            ps.setBigDecimal(1, totalSeatUpgrades);
+            ps.setLong(2, bookingId);
+            return ps.executeUpdate() > 0;
+        } catch (SQLException e) {
+            log.error("updateSeatsConfirmed(bookingId={}) failed", bookingId, e);
+        }
+        return false;
     }
 
     // ---- mapping ----

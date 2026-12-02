@@ -52,8 +52,12 @@ public class FlightDAO {
     private static final String SQL_UPDATE_STATUS =
         "UPDATE flights SET status=?, updated_at=CURRENT_TIMESTAMP WHERE id=?";
 
-    private static final String SQL_DECREMENT_SEATS =
-        "UPDATE flights SET available_economy = available_economy - ? WHERE id=? AND seat_class_col='ECONOMY'";
+    private static final String SQL_FIND_BY_AIRCRAFT_ID =
+        BASE_SELECT + "WHERE f.aircraft_id = ? LIMIT 1";
+
+    // NOTE: decrementSeats uses a dynamic switch-based query built in the method body — see below.
+    @SuppressWarnings("unused")
+    private static final String SQL_DECREMENT_SEATS_PLACEHOLDER = "/* see decrementSeats() method */";
 
     private static final String SQL_COUNT = "SELECT COUNT(*) FROM flights";
 
@@ -68,6 +72,20 @@ public class FlightDAO {
             }
         } catch (SQLException e) {
             log.error("findById({}) failed", id, e);
+        }
+        return Optional.empty();
+    }
+
+    /** Returns one flight that uses the given aircraft. Used for layout lookup. */
+    public Optional<Flight> findByAircraftId(long aircraftId) {
+        try (Connection conn = DatabaseUtil.getConnection();
+             PreparedStatement ps = conn.prepareStatement(SQL_FIND_BY_AIRCRAFT_ID)) {
+            ps.setLong(1, aircraftId);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) return Optional.of(mapRow(rs));
+            }
+        } catch (SQLException e) {
+            log.error("findByAircraftId({}) failed", aircraftId, e);
         }
         return Optional.empty();
     }
@@ -174,8 +192,7 @@ public class FlightDAO {
      * Returns true only if seats were actually decremented (i.e. enough were available).
      */
     public boolean decrementSeats(Connection conn, long flightId, String seatClass, int count)
-            throws SQLException {
-        String sql = switch (seatClass.toUpperCase()) {
+            throws SQLException {        String sql = switch (seatClass.toUpperCase()) {
             case "ECONOMY"  ->
                 "UPDATE flights SET available_economy  = available_economy  - ? " +
                 "WHERE id = ? AND available_economy  >= ?";
@@ -195,8 +212,28 @@ public class FlightDAO {
         }
     }
 
-    public int count() {
-        try (Connection conn = DatabaseUtil.getConnection();
+    /**
+     * Increments available seats (called on booking cancellation).
+     */
+    public boolean incrementSeats(Connection conn, long flightId, String seatClass, int count)
+            throws SQLException {
+        String sql = switch (seatClass.toUpperCase()) {
+            case "ECONOMY"  ->
+                "UPDATE flights SET available_economy  = available_economy  + ? WHERE id = ?";
+            case "BUSINESS" ->
+                "UPDATE flights SET available_business = available_business + ? WHERE id = ?";
+            case "FIRST"    ->
+                "UPDATE flights SET available_first    = available_first    + ? WHERE id = ?";
+            default -> throw new IllegalArgumentException("Unknown seat class: " + seatClass);
+        };
+        try (PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, count);
+            ps.setLong(2, flightId);
+            return ps.executeUpdate() > 0;
+        }
+    }
+
+    public int count() {        try (Connection conn = DatabaseUtil.getConnection();
              PreparedStatement ps = conn.prepareStatement(SQL_COUNT);
              ResultSet rs = ps.executeQuery()) {
             if (rs.next()) return rs.getInt(1);

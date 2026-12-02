@@ -39,6 +39,16 @@
         <url-pattern>/*</url-pattern>
     </filter-mapping>
 
+    <!-- CSRF Protection Filter -->
+    <filter>
+        <filter-name>CsrfFilter</filter-name>
+        <filter-class>com.aeroconnect.filter.CsrfFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>CsrfFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+
     <!-- ==================== Servlets ==================== -->
 
     <!-- Home Servlet -->
@@ -97,6 +107,52 @@
     <servlet-mapping>
         <servlet-name>ProfileServlet</servlet-name>
         <url-pattern>/passenger/profile</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>SeatSelectionServlet</servlet-name>
+        <servlet-class>com.aeroconnect.controller.passenger.SeatSelectionServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>SeatSelectionServlet</servlet-name>
+        <url-pattern>/passenger/seats/*</url-pattern>
+    </servlet-mapping>
+
+    <!-- Booking workflow servlets (new) -->
+    <servlet>
+        <servlet-name>PassengerDetailsServlet</servlet-name>
+        <servlet-class>com.aeroconnect.controller.passenger.PassengerDetailsServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>PassengerDetailsServlet</servlet-name>
+        <url-pattern>/passenger/booking/passengers</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>BookingReviewServlet</servlet-name>
+        <servlet-class>com.aeroconnect.controller.passenger.BookingReviewServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>BookingReviewServlet</servlet-name>
+        <url-pattern>/passenger/booking/review</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>PaymentServlet</servlet-name>
+        <servlet-class>com.aeroconnect.controller.passenger.PaymentServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>PaymentServlet</servlet-name>
+        <url-pattern>/passenger/booking/pay</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>ETicketServlet</servlet-name>
+        <servlet-class>com.aeroconnect.controller.passenger.ETicketServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ETicketServlet</servlet-name>
+        <url-pattern>/passenger/bookings/ticket</url-pattern>
     </servlet-mapping>
 
     <!-- Admin Servlets -->
