@@ -89,7 +89,7 @@
 
     <!-- Test-mode info banner -->
     <div class="test-banner" role="note" aria-label="Test mode information">
-        🧪 <strong>Test Mode — no real payment is processed.</strong><br>
+        <strong>Test Mode — no real payment is processed.</strong><br>
         <div class="test-card-row">
             <span>Success card:&nbsp;
                 <code id="successCard" style="font-weight:700;">4111 1111 1111 1111</code>
@@ -187,7 +187,7 @@
                 </button>
 
                 <div class="secure-note">
-                    🔒 Secured by AeroConnect test payment gateway
+                    Secured by AeroConnect test payment gateway
                 </div>
             </form>
         </div><!-- /card-form -->
@@ -206,11 +206,11 @@
                 <div class="card-body" style="display:grid; gap:.5rem; padding:1rem 1.25rem;">
                     <div style="font-weight:700; margin-bottom:.25rem;">What's included</div>
                     <div style="color:var(--color-gray-600);">
-                        ✔ ${sessionScope.pendingPassengers} passenger<c:if test="${sessionScope.pendingPassengers != 1}">s</c:if>
+                          ${sessionScope.pendingPassengers} passenger<c:if test="${sessionScope.pendingPassengers != 1}">s</c:if>
                     </div>
-                    <div style="color:var(--color-gray-600);">✔ Seat selection</div>
-                    <div style="color:var(--color-gray-600);">✔ Booking confirmation</div>
-                    <div style="color:var(--color-gray-600);">✔ E-ticket</div>
+                    <div style="color:var(--color-gray-600);"> Seat selection</div>
+                    <div style="color:var(--color-gray-600);"> Booking confirmation</div>
+                    <div style="color:var(--color-gray-600);"> E-ticket</div>
                 </div>
             </div>
 

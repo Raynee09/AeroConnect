@@ -111,7 +111,7 @@
 
             <!-- Passengers + seats -->
             <div class="card" style="margin-bottom:1.5rem;">
-                <div class="card-header" style="font-weight:700;">👤 Passengers</div>
+                <div class="card-header" style="font-weight:700;">Passengers</div>
                 <div class="card-body">
                     <c:choose>
                         <c:when test="${not empty passengers}">
@@ -144,7 +144,7 @@
         <!-- ============ RIGHT: price + pay ============ -->
         <div>
             <div class="card" style="position:sticky; top:1.5rem;">
-                <div class="card-header" style="font-weight:700;">💳 Payment Summary</div>
+                <div class="card-header" style="font-weight:700;">Payment Summary</div>
                 <div class="card-body">
 
                     <div class="section-label">Fare Breakdown</div>
@@ -173,7 +173,7 @@
                     </div>
 
                     <div class="notice-box">
-                        🧪 <strong>Test Mode:</strong> No real payment is processed.
+                        <strong>Test Mode:</strong> No real payment is processed.
                         Use the test card details on the next screen.
                     </div>
 
