@@ -313,7 +313,7 @@ public class BookingServlet extends HttpServlet {
                 Payment refund = new Payment();
                 refund.setBookingId(bookingId);
                 refund.setAmount(booking.getTotalPrice().negate());
-                refund.setCurrency("USD");
+                refund.setCurrency(Payment.DEFAULT_CURRENCY);
                 refund.setMethod(existing.get(0).getMethod());
                 refund.setStatus(Payment.Status.REFUNDED);
                 refund.setTransactionRef("REFUND-" + booking.getBookingReference());

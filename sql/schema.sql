@@ -146,7 +146,7 @@ CREATE TABLE IF NOT EXISTS payments (
     id                  BIGINT          UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     booking_id          BIGINT          UNSIGNED NOT NULL,
     amount              DECIMAL(10,2)   NOT NULL,
-    currency            CHAR(3)         NOT NULL DEFAULT 'USD',
+    currency            CHAR(3)         NOT NULL DEFAULT 'INR',
     method              ENUM('CREDIT_CARD','DEBIT_CARD','BANK_TRANSFER','WALLET')
                         NOT NULL DEFAULT 'CREDIT_CARD',
     status              ENUM('PENDING','COMPLETED','FAILED','REFUNDED')
@@ -209,42 +209,42 @@ INSERT INTO aircraft (registration, model, manufacturer, total_seats, economy_se
 ('AC-321-001', 'Airbus A321XLR','Airbus',   180, 156, 24, 0)
 ON DUPLICATE KEY UPDATE id = id;
 
--- Flights (sample data — adjust dates to future dates as needed)
+-- Flights (sample fares in INR, sample data — adjust dates to future dates as needed)
 INSERT INTO flights
   (flight_number, aircraft_id, origin_code, origin_city, destination_code, destination_city,
    departure_time, arrival_time, base_price, status, available_economy, available_business, available_first)
 VALUES
   ('AC101', 1, 'JFK', 'New York',     'LAX', 'Los Angeles',
    DATE_ADD(NOW(), INTERVAL 3 DAY),  DATE_ADD(NOW(), INTERVAL 3 DAY) + INTERVAL 6 HOUR,
-   199.99, 'SCHEDULED', 144, 18, 0),
+   15999.20, 'SCHEDULED', 144, 18, 0),
 
   ('AC202', 2, 'LAX', 'Los Angeles',  'ORD', 'Chicago',
    DATE_ADD(NOW(), INTERVAL 4 DAY),  DATE_ADD(NOW(), INTERVAL 4 DAY) + INTERVAL 4 HOUR,
-   149.99, 'SCHEDULED', 132, 18, 0),
+   11999.20, 'SCHEDULED', 132, 18, 0),
 
   ('AC303', 3, 'JFK', 'New York',     'LHR', 'London',
    DATE_ADD(NOW(), INTERVAL 5 DAY),  DATE_ADD(NOW(), INTERVAL 6 DAY) - INTERVAL 2 HOUR,
-   599.99, 'SCHEDULED', 304, 48, 16),
+   47999.20, 'SCHEDULED', 304, 48, 16),
 
   ('AC404', 4, 'ORD', 'Chicago',      'MIA', 'Miami',
    DATE_ADD(NOW(), INTERVAL 6 DAY),  DATE_ADD(NOW(), INTERVAL 6 DAY) + INTERVAL 3 HOUR,
-   129.99, 'SCHEDULED', 156, 24, 0),
+   10399.20, 'SCHEDULED', 156, 24, 0),
 
   ('AC505', 1, 'MIA', 'Miami',        'JFK', 'New York',
    DATE_ADD(NOW(), INTERVAL 7 DAY),  DATE_ADD(NOW(), INTERVAL 7 DAY) + INTERVAL 3 HOUR,
-   139.99, 'SCHEDULED', 140, 16, 0),
+   11199.20, 'SCHEDULED', 140, 16, 0),
 
   ('AC606', 2, 'LHR', 'London',       'CDG', 'Paris',
    DATE_ADD(NOW(), INTERVAL 8 DAY),  DATE_ADD(NOW(), INTERVAL 8 DAY) + INTERVAL 1 HOUR,
-   99.99,  'SCHEDULED', 130, 18, 0),
+   7999.20,  'SCHEDULED', 130, 18, 0),
 
   ('AC707', 3, 'CDG', 'Paris',        'DXB', 'Dubai',
    DATE_ADD(NOW(), INTERVAL 9 DAY),  DATE_ADD(NOW(), INTERVAL 9 DAY) + INTERVAL 7 HOUR,
-   449.99, 'SCHEDULED', 300, 45, 14),
+   35999.20, 'SCHEDULED', 300, 45, 14),
 
   ('AC808', 4, 'DXB', 'Dubai',        'SIN', 'Singapore',
    DATE_ADD(NOW(), INTERVAL 10 DAY), DATE_ADD(NOW(), INTERVAL 10 DAY) + INTERVAL 7 HOUR,
-   399.99, 'SCHEDULED', 155, 22, 0)
+   31999.20, 'SCHEDULED', 155, 22, 0)
 ON DUPLICATE KEY UPDATE id = id;
 
 -- Generate seats for aircraft 1 (Boeing 737-800 — 162 seats: 18 business + 144 economy)

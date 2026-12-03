@@ -183,7 +183,7 @@
                 <input type="hidden" name="confirmed" value="true">
 
                 <button type="submit" id="payBtn" class="btn btn-primary pay-submit">
-                    Pay $<fmt:formatNumber value="${totalPrice}" pattern="#,##0.00"/> Now
+                    Pay &#8377;<fmt:formatNumber value="${totalPrice}" pattern="#,##0.00"/> Now
                 </button>
 
                 <div class="secure-note">
@@ -197,9 +197,9 @@
             <div class="total-box" style="margin-bottom:1rem;">
                 <div class="total-label">Amount Due</div>
                 <div class="total-amount">
-                    $<fmt:formatNumber value="${totalPrice}" pattern="#,##0.00"/>
+                    &#8377;<fmt:formatNumber value="${totalPrice}" pattern="#,##0.00"/>
                 </div>
-                <div class="total-note">USD · Includes all fees &amp; seat upgrades</div>
+                <div class="total-note">INR · Includes all fees &amp; seat upgrades</div>
             </div>
 
             <div class="card" style="font-size:.85rem;">

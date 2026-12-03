@@ -61,7 +61,7 @@
                     <div>
                         <div class="text-small text-muted">Total Price</div>
                         <div style="font-size:1.5rem; font-weight:700; color:var(--color-sky-dark);">
-                            $<fmt:formatNumber value="${booking.totalPrice}" pattern="#,##0.00"/>
+                            &#8377;<fmt:formatNumber value="${booking.totalPrice}" pattern="#,##0.00"/>
                         </div>
                     </div>
 
@@ -118,7 +118,7 @@
                                 <span style="color:var(--color-taupe); margin-left:.5rem;">${pay.transactionRef}</span>
                             </div>
                             <div style="text-align:right;">
-                                <span style="font-weight:700;">$<fmt:formatNumber value="${pay.amount}" pattern="#,##0.00"/></span>
+                                <span style="font-weight:700;">&#8377;<fmt:formatNumber value="${pay.amount}" pattern="#,##0.00"/></span>
                                 <span class="badge badge-${pay.status.name().toLowerCase()}"
                                       style="font-size:.65rem; padding:.15rem .5rem; margin-left:.4rem;">
                                     ${pay.status}

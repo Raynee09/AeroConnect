@@ -41,7 +41,7 @@ public class PaymentDAO {
         try (PreparedStatement ps = conn.prepareStatement(SQL_INSERT, Statement.RETURN_GENERATED_KEYS)) {
             ps.setLong(1, p.getBookingId());
             ps.setBigDecimal(2, p.getAmount());
-            ps.setString(3, p.getCurrency() != null ? p.getCurrency() : "USD");
+            ps.setString(3, p.getCurrency() != null ? p.getCurrency() : Payment.DEFAULT_CURRENCY);
             ps.setString(4, p.getMethod().name());
             ps.setString(5, p.getStatus().name());
             ps.setString(6, p.getTransactionRef());

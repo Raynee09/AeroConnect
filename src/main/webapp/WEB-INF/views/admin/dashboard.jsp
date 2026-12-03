@@ -56,7 +56,7 @@
             <div class="stat-card revenue-card">
                 <div class="stat-icon">💰</div>
                 <div class="stat-label">Total Revenue</div>
-                <div class="stat-value">$<fmt:formatNumber value="${totalRevenue}" pattern="#,##0.00"/></div>
+                <div class="stat-value">&#8377;<fmt:formatNumber value="${totalRevenue}" pattern="#,##0.00"/></div>
                 <div class="stat-sub">From completed payments</div>
             </div>
             <div class="stat-card">
@@ -140,7 +140,7 @@
                                     <td>${booking.user.fullName}</td>
                                     <td>${booking.flight.originCode} → ${booking.flight.destinationCode}</td>
                                     <td>${booking.flight.departureFormatted}</td>
-                                    <td>$<fmt:formatNumber value="${booking.totalPrice}" pattern="#,##0.00"/></td>
+                                    <td>&#8377;<fmt:formatNumber value="${booking.totalPrice}" pattern="#,##0.00"/></td>
                                     <td>
                                         <span class="badge badge-${booking.status.name().toLowerCase()}">
                                             ${booking.status}

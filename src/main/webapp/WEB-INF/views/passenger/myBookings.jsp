@@ -56,7 +56,7 @@
                                     </td>
                                     <td>${booking.numPassengers}</td>
                                     <td>${booking.seatClass}</td>
-                                    <td>$<fmt:formatNumber value="${booking.totalPrice}" pattern="#,##0.00"/></td>
+                                    <td>&#8377;<fmt:formatNumber value="${booking.totalPrice}" pattern="#,##0.00"/></td>
                                     <td>
                                         <span class="badge badge-${booking.status.name().toLowerCase()}">
                                             ${booking.status}

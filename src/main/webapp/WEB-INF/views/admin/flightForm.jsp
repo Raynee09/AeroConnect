@@ -139,7 +139,7 @@
                     <div class="section-title">Pricing</div>
                     <div class="form-grid-2">
                         <div class="form-group">
-                            <label class="form-label" for="basePrice">Base Price (USD) *</label>
+                            <label class="form-label" for="basePrice">Base Price (INR) *</label>
                             <input type="number" id="basePrice" name="basePrice"
                                    class="form-control"
                                    value="${not empty flight ? flight.basePrice : ''}"

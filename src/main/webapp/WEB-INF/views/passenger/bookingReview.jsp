@@ -151,7 +151,7 @@
 
                     <div class="price-row sub">
                         <span>Base fare / seat</span>
-                        <span>$<fmt:formatNumber value="${baseFarePerSeat}" pattern="#,##0.00"/></span>
+                        <span>&#8377;<fmt:formatNumber value="${baseFarePerSeat}" pattern="#,##0.00"/></span>
                     </div>
                     <div class="price-row sub">
                         <span>Class &amp; passengers</span>
@@ -159,17 +159,17 @@
                     </div>
                     <div class="price-row sub">
                         <span>Fare subtotal</span>
-                        <span>$<fmt:formatNumber value="${baseFareTotal}" pattern="#,##0.00"/></span>
+                        <span>&#8377;<fmt:formatNumber value="${baseFareTotal}" pattern="#,##0.00"/></span>
                     </div>
                     <c:if test="${upgradesCost > 0}">
                     <div class="price-row sub">
                         <span>Seat upgrades</span>
-                        <span>+$<fmt:formatNumber value="${upgradesCost}" pattern="#,##0.00"/></span>
+                        <span>+&#8377;<fmt:formatNumber value="${upgradesCost}" pattern="#,##0.00"/></span>
                     </div>
                     </c:if>
                     <div class="price-row total">
                         <span>Total</span>
-                        <span>$<fmt:formatNumber value="${totalPrice}" pattern="#,##0.00"/></span>
+                        <span>&#8377;<fmt:formatNumber value="${totalPrice}" pattern="#,##0.00"/></span>
                     </div>
 
                     <div class="notice-box">

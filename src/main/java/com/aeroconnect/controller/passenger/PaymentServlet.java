@@ -242,7 +242,7 @@ public class PaymentServlet extends HttpServlet {
             Payment payment = new Payment();
             payment.setBookingId(bookingId);
             payment.setAmount(serverTotal);
-            payment.setCurrency("USD");
+            payment.setCurrency(Payment.DEFAULT_CURRENCY);
             payment.setMethod(payMethod);
             payment.setStatus(Payment.Status.COMPLETED);
             payment.setTransactionRef(transactionRef);

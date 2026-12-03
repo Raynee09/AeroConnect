@@ -211,19 +211,19 @@
 
                 <div class="price-item">
                     <span>Base Fare (per seat):</span>
-                    <span id="baseFare">$0.00</span>
+                    <span id="baseFare">&#8377;0.00</span>
                 </div>
 
                 <div class="price-item">
                     <span>Seat Upgrades:</span>
-                    <span id="seatUpgrades">$0.00</span>
+                    <span id="seatUpgrades">&#8377;0.00</span>
                 </div>
 
                 <div class="divider"></div>
 
                 <div class="price-item total">
                     <span>Total:</span>
-                    <span id="totalPrice">$0.00</span>
+                    <span id="totalPrice">&#8377;0.00</span>
                 </div>
 
             </div>
@@ -329,7 +329,7 @@
 
                 <div class="detail-item">
                     <span class="label">Seat Price:</span>
-                    <span class="value" id="detailPrice">$0.00</span>
+                    <span class="value" id="detailPrice">&#8377;0.00</span>
                 </div>
 
             </div>

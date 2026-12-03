@@ -319,7 +319,7 @@ window.seatSelectionApp = (() => {
 
         _setText(
             'detailPrice',
-            '$' + (Number(seat.price) || 0).toFixed(2)
+            '₹' + (Number(seat.price) || 0).toFixed(2)
         );
 
         const btn = document.getElementById('selectSeatBtn');
@@ -778,9 +778,9 @@ window.seatSelectionApp = (() => {
         const base = state.baseFare * state.numPassengers;
         const total = base + upgrades;
 
-        _setText('baseFare', '$' + base.toFixed(2));
-        _setText('seatUpgrades', '$' + upgrades.toFixed(2));
-        _setText('totalPrice', '$' + total.toFixed(2));
+        _setText('baseFare', '₹' + base.toFixed(2));
+        _setText('seatUpgrades', '₹' + upgrades.toFixed(2));
+        _setText('totalPrice', '₹' + total.toFixed(2));
     }
 
     function _showLoading(show) {

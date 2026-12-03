@@ -137,7 +137,7 @@
                                 <input type="radio" name="_seatClass" value="ECONOMY" checked>
                                 <div class="class-name">Economy</div>
                                 <div class="class-price">
-                                    $<fmt:formatNumber value="${flight.basePrice}" pattern="#,##0.00"/>
+                                    &#8377;<fmt:formatNumber value="${flight.basePrice}" pattern="#,##0.00"/>
                                 </div>
                                 <div class="class-avail">
                                     <c:choose>
@@ -161,7 +161,7 @@
                                        <c:if test="${flight.availableBusiness == 0}">disabled</c:if>>
                                 <div class="class-name">Business</div>
                                 <div class="class-price">
-                                    $<fmt:formatNumber value="${flight.basePrice * 1.8}" pattern="#,##0.00"/>
+                                    &#8377;<fmt:formatNumber value="${flight.basePrice * 1.8}" pattern="#,##0.00"/>
                                 </div>
                                 <div class="class-avail">
                                     <c:choose>
@@ -185,7 +185,7 @@
                                        <c:if test="${flight.availableFirst == 0}">disabled</c:if>>
                                 <div class="class-name">First Class</div>
                                 <div class="class-price">
-                                    $<fmt:formatNumber value="${flight.basePrice * 2.5}" pattern="#,##0.00"/>
+                                    &#8377;<fmt:formatNumber value="${flight.basePrice * 2.5}" pattern="#,##0.00"/>
                                 </div>
                                 <div class="class-avail">
                                     <c:choose>
@@ -237,7 +237,7 @@
                         <div class="price-row">
                             <span>Base fare</span>
                             <span id="summBaseFare">
-                                $<fmt:formatNumber value="${flight.basePrice}" pattern="#,##0.00"/>
+                                &#8377;<fmt:formatNumber value="${flight.basePrice}" pattern="#,##0.00"/>
                             </span>
                         </div>
                         <div class="price-row">
@@ -251,7 +251,7 @@
                         <div class="price-total">
                             <span>Total</span>
                             <span id="summTotal">
-                                $<fmt:formatNumber value="${flight.basePrice}" pattern="#,##0.00"/>
+                                &#8377;<fmt:formatNumber value="${flight.basePrice}" pattern="#,##0.00"/>
                             </span>
                         </div>
 
@@ -335,10 +335,10 @@
     function recalc () {
         var mult  = MULTIPLIERS[seatClass];
         var total = BASE_PRICE * mult * pax;
-        document.getElementById('summBaseFare').textContent   = '$' + fmt(BASE_PRICE);
+        document.getElementById('summBaseFare').textContent   = '₹' + fmt(BASE_PRICE);
         document.getElementById('summMultiplier').textContent = '× ' + mult.toFixed(1);
         document.getElementById('summPax').textContent        = '× ' + pax;
-        document.getElementById('summTotal').textContent      = '$' + fmt(total);
+        document.getElementById('summTotal').textContent      = '₹' + fmt(total);
     }
 
     function fmt (n) {

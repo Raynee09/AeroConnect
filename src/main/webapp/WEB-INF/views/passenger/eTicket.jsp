@@ -155,7 +155,7 @@
                 </div>
                 <div class="info-cell">
                     <div class="info-label">Total Paid</div>
-                    <div class="info-value">$<fmt:formatNumber value="${booking.totalPrice}" pattern="#,##0.00"/></div>
+                    <div class="info-value">&#8377;<fmt:formatNumber value="${booking.totalPrice}" pattern="#,##0.00"/></div>
                 </div>
                 <div class="info-cell">
                     <div class="info-label">Booked</div>

@@ -59,7 +59,7 @@
                                     <td>
                                         ${flight.arrivalFormatted}
                                     </td>
-                                    <td>$<fmt:formatNumber value="${flight.basePrice}" pattern="#,##0.00"/></td>
+                                    <td>&#8377;<fmt:formatNumber value="${flight.basePrice}" pattern="#,##0.00"/></td>
                                     <td>${flight.availableEconomy}</td>
                                     <td>
                                         <span class="badge badge-${flight.status.name().toLowerCase()}">

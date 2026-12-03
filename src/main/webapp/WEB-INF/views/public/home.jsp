@@ -99,7 +99,7 @@
                                 <div style="text-align:right">
                                     <div style="font-size:0.75rem; color:var(--color-taupe);">From</div>
                                     <div style="font-size:1.25rem; font-weight:700; color:var(--color-sky-dark);">
-                                        $<fmt:formatNumber value="${flight.basePrice}" pattern="#,##0.00"/>
+                                        &#8377;<fmt:formatNumber value="${flight.basePrice}" pattern="#,##0.00"/>
                                     </div>
                                 </div>
                             </div>

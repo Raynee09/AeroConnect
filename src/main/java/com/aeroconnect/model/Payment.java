@@ -8,6 +8,8 @@ import java.time.LocalDateTime;
  */
 public class Payment {
 
+    public static final String DEFAULT_CURRENCY = "INR";
+
     public enum Method  { CREDIT_CARD, DEBIT_CARD, BANK_TRANSFER, WALLET }
     public enum Status  { PENDING, COMPLETED, FAILED, REFUNDED }
 

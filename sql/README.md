@@ -4,6 +4,8 @@
 
 The AeroConnect database consists of 11 tables organized around core entities: users, aircraft, flights, seats, bookings, payments, and boarding passes. The schema is designed to support a complete airline reservation system with real-time seat management and secure payment processing.
 
+All monetary values are denominated in INR.
+
 ## Execution Order
 
 **IMPORTANT:** Run these SQL scripts in the exact order shown below. Each script builds upon the previous one.

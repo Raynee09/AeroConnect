@@ -185,7 +185,7 @@ CALL sp_add_index_if_not_exists('bookings','idx_bookings_seats_confirmed','(seat
 -- Mark Boeing 737-800 (aircraft_id=1) business seats as extra legroom and priority positioning
 UPDATE seats 
 SET has_extra_legroom = TRUE, 
-    seat_price_adjustment = 50.00,
+    seat_price_adjustment = 4000.00,
     recline_type = 'STANDARD'
 WHERE aircraft_id = 1 AND seat_class = 'BUSINESS';
 
@@ -208,7 +208,7 @@ WHERE aircraft_id = 1 AND seat_number IN ('4A','4B','4C','4D','4E','4F');
 -- A320 (aircraft_id=2): Similar treatment
 UPDATE seats 
 SET has_extra_legroom = TRUE, 
-    seat_price_adjustment = 45.00
+    seat_price_adjustment = 3600.00
 WHERE aircraft_id = 2 AND seat_class = 'BUSINESS';
 
 UPDATE seats 
@@ -220,7 +220,7 @@ WHERE aircraft_id = 2 AND seat_number IN ('7A','7B','7C','7D','7E','7F','8A','8B
 -- 777-300 (aircraft_id=3): Larger aircraft with more amenities
 UPDATE seats 
 SET has_extra_legroom = TRUE,
-    seat_price_adjustment = 75.00
+    seat_price_adjustment = 6000.00
 WHERE aircraft_id = 3 AND seat_class IN ('BUSINESS','FIRST');
 
 -- Populate flight_seat_inventory for all flights
