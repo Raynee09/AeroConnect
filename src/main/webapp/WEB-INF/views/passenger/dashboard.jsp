@@ -22,12 +22,12 @@
         <!-- Stats -->
         <div class="stat-grid">
             <div class="stat-card">
-                <div class="stat-icon" aria-hidden="true">🎫</div>
+                <div class="stat-icon" aria-hidden="true">📋</div>
                 <div class="stat-label">Total Bookings</div>
                 <div class="stat-value">${totalBookings}</div>
             </div>
             <div class="stat-card">
-                <div class="stat-icon" aria-hidden="true">✅</div>
+                <div class="stat-icon" aria-hidden="true">✓</div>
                 <div class="stat-label">Confirmed</div>
                 <div class="stat-value">${confirmedCount}</div>
             </div>
@@ -37,7 +37,7 @@
                 <div class="stat-value">${pendingCount}</div>
             </div>
             <div class="stat-card">
-                <div class="stat-icon" aria-hidden="true">❌</div>
+                <div class="stat-icon" aria-hidden="true">✗</div>
                 <div class="stat-label">Cancelled</div>
                 <div class="stat-value">${cancelledCount}</div>
             </div>

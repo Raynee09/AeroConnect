@@ -340,7 +340,7 @@
                  style="display:none;">
 
                 <p class="warning-icon">
-                    ⚠️ Nearby passengers may include infants or in-cabin pets
+                    WARNING: Nearby passengers may include infants or in-cabin pets
                 </p>
 
             </div>
